@@ -17,10 +17,10 @@ export default function Hero() {
         }}
         className="space-y-4 md:w-1/2"
       >
-        <h2 className="text-3xl font-semibold leading-relaxed md:text-4xl md:leading-normal lg:leading-normal">
+        <h1 className="text-3xl font-semibold leading-relaxed md:text-4xl md:leading-normal lg:leading-normal">
           Raih Finansial Freedom Dengan{" "}
           <span className="text-blue-500">Wealth Wise</span>.
-        </h2>
+        </h1>
         <p className="text-gray-500">
           Kami membantu anda menemukan solusi finansial yang sesuai dengan
           kebutuhan anda
@@ -50,7 +50,7 @@ export default function Hero() {
       >
         <img
           src="assets/banknote.svg"
-          alt="banknote"
+          alt=""
           loading="lazy"
           className="object-cover w-full md:w-[480px] h-fit"
         />

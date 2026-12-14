@@ -5,11 +5,11 @@ export const investmentSchema = z.object({
   currentlyAmount: z.string().transform((x) => x.replace(/[^0-9.-]+/g, "")),
   monthlySaving: z.string().transform((x) => x.replace(/[^0-9.-]+/g, "")),
   annualReturn: z.string().regex(/^\d+([.,]\d{1,2})?$/, {
-    message: "Annual return harus bernilai dengan angka genap / desimal",
+    message: "Masukkan return tahunan dengan format angka yang valid.",
   }),
   years: z.string().refine((value) => {
     return Number(value) >= 0 && Number(value) <= 100;
-  }, "Tahun harus bernilai antara 0 and 100"),
+  }, "Tahun harus berada antara 0 dan 100."),
 });
 
 export const emergencyFundSchema = z.object({
@@ -31,12 +31,12 @@ export const pensionFundSchema = z.object({
     .transform((x) => x.replace(/[^0-9.-]+/g, "")),
   yearsLater: z.string().refine((value) => {
     return Number(value) >= 0 && Number(value) <= 100;
-  }, "Tahun harus bernilai antara 0 and 100"),
+  }, "Tahun harus berada antara 0 dan 100."),
   inflation: z.string().regex(/^\d+([.,]\d{1,2})?$/, {
-    message: "Inflation harus bernilai genap / desimal",
+    message: "Masukkan inflasi dengan format angka yang valid.",
   }),
   annualReturn: z.string().regex(/^\d+([.,]\d{1,2})?$/, {
-    message: "Annual return harus bernilai genap / desimal",
+    message: "Masukkan return tahunan dengan format angka yang valid.",
   }),
 });
 

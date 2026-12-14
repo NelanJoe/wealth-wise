@@ -15,7 +15,7 @@ export default function AuthLayout() {
           <div className="md:w-1/2">
             <img
               src="/assets/pattern.jpg"
-              alt="illustration-pattern"
+              alt=""
               className="object-cover h-[60px] w-full rounded-t-lg md:h-full md:rounded-xl"
               loading="lazy"
               decoding="async"

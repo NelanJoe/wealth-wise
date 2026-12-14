@@ -11,17 +11,28 @@ import { Categories, CategorySkeleton } from "@/components/categories";
 import MetaHead from "@/components/common/meta-head";
 
 export default function Threads() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const { threads, categories, pending, isError } =
-    useSharedThreadsCategories();
+  const {
+    threads,
+    categories,
+    threadsPending,
+    categoriesPending,
+    threadsError,
+    categoriesError,
+    refetchThreads,
+    refetchCategories,
+  } = useSharedThreadsCategories();
 
   const { data: currentUser } = useCurrentUser();
+  const hasFilters = Boolean(
+    searchParams.get("search")?.trim() || searchParams.get("categories"),
+  );
 
   const filteredThreads = useMemo(() => {
     if (!threads || threads.length === 0) return [];
 
-    const search = searchParams.get("search")?.toLowerCase() || "";
+    const search = searchParams.get("search")?.trim().toLowerCase() || "";
     const categories =
       searchParams
         .get("categories")
@@ -61,9 +72,9 @@ export default function Threads() {
             }}
             className="space-y-2"
           >
-            <h2 className="text-2xl font-semibold leading-snug text-white md:text-4xl">
+            <h1 className="text-2xl font-semibold leading-snug text-white md:text-4xl">
               Forum Diskusi
-            </h2>
+            </h1>
             <p className="text-sm text-white md:text-lg">
               Lagi pengen bahas apa hari ini?
             </p>
@@ -80,9 +91,9 @@ export default function Threads() {
           >
             <img
               src="/assets/discussion.svg"
-              alt="disscussion"
+              alt=""
               loading="lazy"
-              className="object-cover w-[160px] md:w-[380px]"
+              className="object-cover w-40 md:w-95"
             />
           </motion.div>
         </div>
@@ -93,7 +104,7 @@ export default function Threads() {
             <h2 className="text-xl font-semibold md:text-2xl">
               Diskusi Aktif<span className="text-blue-500">.</span>
             </h2>
-            <div className="h-[2px] w-36 bg-blue-500"></div>
+            <div className="h-0.5 w-36 bg-blue-500"></div>
           </div>
           <div>
             {currentUser && (
@@ -118,24 +129,79 @@ export default function Threads() {
       <div className="max-w-5xl px-4 mx-auto py-10">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-6">
           <div className="order-1 md:order-0 md:col-span-2">
-            {pending ? (
+            {threadsPending ? (
               <ThreadSkeleton threadLength={3} />
-            ) : isError ? (
-              <span>Not Found Threads</span>
+            ) : threadsError ? (
+              <div
+                role="alert"
+                className="flex flex-col items-start gap-3 rounded-md border p-4"
+              >
+                <p>
+                  Diskusi tidak dapat dimuat. Periksa koneksi internet, lalu
+                  coba lagi.
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => void refetchThreads()}
+                >
+                  Coba lagi
+                </Button>
+              </div>
             ) : (
-              threads && <ThreadList threads={filteredThreads} />
+              threads &&
+              (filteredThreads.length > 0 ? (
+                <ThreadList threads={filteredThreads} />
+              ) : (
+                <div
+                  role="status"
+                  className="flex flex-col items-start gap-3 rounded-md border p-4"
+                >
+                  <p>
+                    {hasFilters
+                      ? "Tidak ada diskusi yang cocok. Coba ubah pencarian atau kategori."
+                      : "Belum ada diskusi. Jadilah yang pertama memulai."}
+                  </p>
+                  {currentUser ? (
+                    <Button
+                      asChild
+                      className="bg-blue-500 hover:bg-blue-500/80"
+                    >
+                      <Link to="/threads/create">Mulai diskusi</Link>
+                    </Button>
+                  ) : (
+                    <Button
+                      asChild
+                      variant="outline"
+                      className="border-blue-500 text-blue-600"
+                    >
+                      <Link to="/login">Masuk untuk membuat diskusi</Link>
+                    </Button>
+                  )}
+                </div>
+              ))
             )}
           </div>
           <div className="order-0 md:order-1 md:col-span-1">
             <div className="p-4 bg-white border rounded-md shadow-sm">
               <div className="flex flex-col gap-2 mb-4">
                 <h2 className="text-lg font-semibold">Kategori Popular</h2>
-                <div className="bg-blue-500 w-36 h-[2px]"></div>
+                <div className="bg-blue-500 w-36 h-0.5"></div>
               </div>
-              {pending ? (
+              {categoriesPending ? (
                 <CategorySkeleton categoryLength={3} />
-              ) : isError ? (
-                <span>Not Found Categories</span>
+              ) : categoriesError ? (
+                <div role="alert" className="flex flex-col items-start gap-3">
+                  <p>Kategori tidak dapat dimuat saat ini.</p>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => void refetchCategories()}
+                  >
+                    Coba lagi
+                  </Button>
+                </div>
               ) : (
                 categories && <Categories categories={categories} />
               )}

@@ -46,13 +46,13 @@ export default function Home() {
             >
               <img
                 src="/assets/calculator.svg"
-                alt="calculator"
+                alt=""
                 className="object-cover h-fit"
                 loading="lazy"
               />
             </motion.div>
             <div className="self-center space-y-3 md:w-1/2">
-              <motion.h1
+              <motion.h2
                 initial={{ opacity: 0, x: 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
@@ -64,7 +64,7 @@ export default function Home() {
                 className="mb-8 text-3xl font-semibold text-white"
               >
                 Gratis untuk anda
-              </motion.h1>
+              </motion.h2>
               <div>
                 <motion.ul
                   initial={{ opacity: 0, x: 50 }}
@@ -242,7 +242,7 @@ export default function Home() {
               className="flex flex-col items-center justify-center gap-3 mb-10"
             >
               <h2 className="text-2xl font-semibold text-center ">
-                Frequently Asked Questions
+                Pertanyaan yang Sering Diajukan
               </h2>
               <div className="bg-blue-500 w-32 h-[2px]"></div>
             </motion.div>

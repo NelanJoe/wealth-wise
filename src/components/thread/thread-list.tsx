@@ -7,7 +7,9 @@ export default function ThreadList({ threads }: { threads: Thread[] }) {
       {threads.length > 0 ? (
         threads.map((thread) => <ThreadItem key={thread.uid} thread={thread} />)
       ) : (
-        <i>Belum ada diskusi</i>
+        <p className="text-sm text-muted-foreground">
+          Belum ada diskusi untuk ditampilkan.
+        </p>
       )}
     </div>
   );

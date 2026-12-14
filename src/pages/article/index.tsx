@@ -40,7 +40,7 @@ export default function ArticlePage() {
           >
             <img
               src="/assets/article.svg"
-              alt="aricle"
+              alt=""
               loading="lazy"
               className="object-cover w-[160px] md:w-[380px]"
             />
@@ -56,9 +56,9 @@ export default function ArticlePage() {
             }}
             className="space-y-2"
           >
-            <h2 className="text-2xl md:text-4xl font-semibold leading-snug text-white">
+            <h1 className="text-2xl md:text-4xl font-semibold leading-snug text-white">
               Artikel
-            </h2>
+            </h1>
             <p className="text-sm md:text-lg text-white">
               Yuk tingkatkan literasi finansialmu
             </p>
@@ -99,22 +99,25 @@ export default function ArticlePage() {
                   className="p-4 border min-h-[250px] rounded-lg shadow-md flex flex-col justify-between"
                 >
                   <div>
-                    <h1 className="text-lg font-semibold">{article.title}</h1>
+                    <h3 className="text-lg font-semibold">{article.title}</h3>
                     <p className="mt-3 text-gray-700 line-clamp-3 ">
                       {article.desc}
                     </p>
                   </div>
                   <div className="flex flex-col items-center justify-center w-full mt-4">
-                    <Link
-                      to={article.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full"
+                    <Button
+                      asChild
+                      className="w-full font-semibold bg-blue-500 hover:bg-blue-500/80"
                     >
-                      <Button className="w-full font-semibold bg-blue-500 hover:bg-blue-500/80">
+                      <Link
+                        to={article.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full"
+                      >
                         Baca Selengkapnya
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                   </div>
                 </motion.div>
               ))}
@@ -153,22 +156,25 @@ export default function ArticlePage() {
                   className="p-4 border min-h-[250px] rounded-lg shadow-md flex flex-col justify-between"
                 >
                   <div>
-                    <h1 className="text-lg font-semibold">{article.title}</h1>
+                    <h3 className="text-lg font-semibold">{article.title}</h3>
                     <p className="mt-3 text-gray-700 line-clamp-3 ">
                       {article.desc}
                     </p>
                   </div>
                   <div className="flex flex-col items-center justify-center w-full mt-4">
-                    <Link
-                      to={article.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full"
+                    <Button
+                      asChild
+                      className="w-full font-semibold bg-blue-500 hover:bg-blue-500/80"
                     >
-                      <Button className="w-full font-semibold bg-blue-500 hover:bg-blue-500/80">
+                      <Link
+                        to={article.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full"
+                      >
                         Baca Selengkapnya
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                   </div>
                 </motion.div>
               ))}
@@ -207,22 +213,25 @@ export default function ArticlePage() {
                   className="p-4 border min-h-[250px] rounded-lg shadow-md flex flex-col justify-between"
                 >
                   <div>
-                    <h1 className="text-lg font-semibold">{article.title}</h1>
+                    <h3 className="text-lg font-semibold">{article.title}</h3>
                     <p className="mt-3 text-gray-700 line-clamp-3 ">
                       {article.desc}
                     </p>
                   </div>
                   <div className="flex flex-col items-center justify-center w-full mt-4">
-                    <Link
-                      to={article.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full"
+                    <Button
+                      asChild
+                      className="w-full font-semibold bg-blue-500 hover:bg-blue-500/80"
                     >
-                      <Button className="w-full font-semibold bg-blue-500 hover:bg-blue-500/80">
+                      <Link
+                        to={article.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full"
+                      >
                         Baca Selengkapnya
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                   </div>
                 </motion.div>
               ))}
@@ -261,22 +270,25 @@ export default function ArticlePage() {
                   className="p-4 border min-h-[250px] rounded-lg shadow-md flex flex-col justify-between"
                 >
                   <div>
-                    <h1 className="text-lg font-semibold">{article.title}</h1>
+                    <h3 className="text-lg font-semibold">{article.title}</h3>
                     <p className="mt-3 text-gray-700 line-clamp-3 ">
                       {article.desc}
                     </p>
                   </div>
                   <div className="flex flex-col items-center justify-center w-full mt-4">
-                    <Link
-                      to={article.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full"
+                    <Button
+                      asChild
+                      className="w-full font-semibold bg-blue-500 hover:bg-blue-500/80"
                     >
-                      <Button className="w-full font-semibold bg-blue-500 hover:bg-blue-500/80">
+                      <Link
+                        to={article.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full"
+                      >
                         Baca Selengkapnya
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                   </div>
                 </motion.div>
               ))}

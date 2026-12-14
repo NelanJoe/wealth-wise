@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="flex items-center justify-between">
           <div className="space-y-3">
             <h2 className="font-semibold text-2xl">Wealth Wise</h2>
-            <p>Calculate, Connect, Thrive!</p>
+            <p>Hitung, Terhubung, Berkembang!</p>
           </div>
           <div className="flex flex-col gap-2 text-sm">
             {footerLinks.map((link) => (
@@ -27,7 +27,9 @@ export default function Footer() {
           </div>
         </div>
         <div className="border-b my-8"></div>
-        <div className="text-sm">© 2022 Wealth Wise. All rights reserved.</div>
+        <div className="text-sm">
+          © {new Date().getFullYear()} Wealth Wise. Hak cipta dilindungi.
+        </div>
       </div>
     </footer>
   );

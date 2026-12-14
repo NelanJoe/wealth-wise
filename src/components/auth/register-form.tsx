@@ -48,9 +48,14 @@ export default function RegisterForm() {
           name="username"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Username</FormLabel>
+              <FormLabel>Nama pengguna</FormLabel>
               <FormControl>
-                <Input type="text" placeholder="Username" {...field} />
+                <Input
+                  type="text"
+                  autoComplete="username"
+                  placeholder="Nama pengguna"
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -63,7 +68,12 @@ export default function RegisterForm() {
             <FormItem>
               <FormLabel>Email</FormLabel>
               <FormControl>
-                <Input type="email" placeholder="Email" {...field} />
+                <Input
+                  type="email"
+                  autoComplete="email"
+                  placeholder="Email"
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -74,9 +84,14 @@ export default function RegisterForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <FormLabel>Kata sandi</FormLabel>
               <FormControl>
-                <Input type="password" placeholder="Password" {...field} />
+                <Input
+                  type="password"
+                  autoComplete="new-password"
+                  placeholder="Kata sandi"
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -87,11 +102,12 @@ export default function RegisterForm() {
           name="confirmPassword"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Konfirmasi Password</FormLabel>
+              <FormLabel>Konfirmasi kata sandi</FormLabel>
               <FormControl>
                 <Input
                   type="password"
-                  placeholder="Konfirmasi Password"
+                  autoComplete="new-password"
+                  placeholder="Konfirmasi kata sandi"
                   {...field}
                 />
               </FormControl>

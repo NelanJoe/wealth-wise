@@ -47,6 +47,7 @@ export default function LoginForm() {
                 <Input
                   id="email"
                   type="email"
+                  autoComplete="email"
                   placeholder="johndoe@mail.com"
                   {...field}
                 />
@@ -59,12 +60,13 @@ export default function LoginForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel htmlFor="password">Password</FormLabel>
+              <FormLabel htmlFor="password">Kata sandi</FormLabel>
               <FormControl>
                 <Input
                   id="password"
                   type="password"
-                  placeholder="Password"
+                  autoComplete="current-password"
+                  placeholder="Kata sandi"
                   {...field}
                 />
               </FormControl>
@@ -77,7 +79,7 @@ export default function LoginForm() {
           className="w-full bg-blue-500 hover:bg-blue-500/80 disabled:bg-blue-500/100"
           disabled={isPending}
         >
-          {isPending ? <Loader2Icon className="animate-spin" /> : "Login"}
+          {isPending ? <Loader2Icon className="animate-spin" /> : "Masuk"}
         </Button>
       </form>
     </Form>

@@ -25,12 +25,10 @@ export default function CalculatorPage() {
             }}
             className="space-y-2 text-white"
           >
-            <h2 className="text-2xl font-semibold md:text-4xl">Kalkulator</h2>
-            <div className="space-y-1">
-              <p className="text-sm md:text-lg">Untuk Hitung Investasi</p>
-              <p className="text-sm md:text-lg">Untuk Hitung Dana Darurat</p>
-              <p className="text-sm md:text-lg">Untuk Hitung Dana Pensiun</p>
-            </div>
+            <h1 className="text-2xl font-semibold md:text-4xl">Kalkulator</h1>
+            <p className="text-sm md:text-lg">
+              Hitung investasi, dana darurat, dan dana pensiun.
+            </p>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, x: 50 }}
@@ -44,7 +42,7 @@ export default function CalculatorPage() {
           >
             <img
               src="/assets/calculator-page.svg"
-              alt="calculator"
+              alt=""
               loading="lazy"
               className="object-cover w-[170px] md:w-[380px]"
             />
@@ -53,10 +51,25 @@ export default function CalculatorPage() {
       </div>
       <div className="max-w-5xl px-4 py-20 mx-auto">
         <Tabs defaultValue="investasi">
-          <TabsList className="grid w-full grid-cols-3 ">
-            <TabsTrigger value="investasi">Investasi</TabsTrigger>
-            <TabsTrigger value="dana-darurat">Dana Darurat</TabsTrigger>
-            <TabsTrigger value="dana-pensiun">Dana Pensiun</TabsTrigger>
+          <TabsList className="grid h-auto w-full grid-cols-3">
+            <TabsTrigger
+              value="investasi"
+              className="min-w-0 whitespace-normal px-1 py-2 text-xs leading-tight sm:px-3 sm:text-sm"
+            >
+              Investasi
+            </TabsTrigger>
+            <TabsTrigger
+              value="dana-darurat"
+              className="min-w-0 whitespace-normal px-1 py-2 text-xs leading-tight sm:px-3 sm:text-sm"
+            >
+              Dana Darurat
+            </TabsTrigger>
+            <TabsTrigger
+              value="dana-pensiun"
+              className="min-w-0 whitespace-normal px-1 py-2 text-xs leading-tight sm:px-3 sm:text-sm"
+            >
+              Dana Pensiun
+            </TabsTrigger>
           </TabsList>
           <TabsContent value="investasi">
             <Invesment />

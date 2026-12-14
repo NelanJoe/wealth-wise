@@ -11,27 +11,50 @@ export default function Categories({ categories }: CategoriesProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedCategories = (searchParams.get("categories") ?? "")
     .split(",")
-    .filter(Boolean);
+    .filter(Boolean)
+    .map((category) => category.toLowerCase());
 
   const toggleCategory = (categoryName: string) => {
-    const updatedCategories = selectedCategories.includes(categoryName)
-      ? selectedCategories.filter((category) => category !== categoryName) // Deselect category
-      : [...selectedCategories, categoryName]; // Select category
-
-    // Update URL with the new category list or remove if empty
     setSearchParams(
-      updatedCategories.length
-        ? { categories: updatedCategories.join(",") }
-        : {}
+      (current) => {
+        const next = new URLSearchParams(current);
+        const selected = (next.get("categories") ?? "")
+          .split(",")
+          .filter(Boolean);
+        const updatedCategories = selected.some(
+          (category) => category.toLowerCase() === categoryName.toLowerCase()
+        )
+          ? selected.filter(
+              (category) =>
+                category.toLowerCase() !== categoryName.toLowerCase()
+            )
+          : [...selected, categoryName];
+
+        if (updatedCategories.length) {
+          next.set("categories", updatedCategories.join(","));
+        } else {
+          next.delete("categories");
+        }
+        return next;
+      }
     );
   };
 
   return (
-    <div className="flex flex-row gap-1 items-center">
+    <div className="flex flex-wrap items-center gap-2">
       <Button
         size="sm"
         className="rounded-full bg-blue-500 hover:bg-blue-500/80"
-        onClick={() => setSearchParams({})}
+        aria-pressed={selectedCategories.length === 0}
+        onClick={() =>
+          setSearchParams(
+            (current) => {
+              const next = new URLSearchParams(current);
+              next.delete("categories");
+              return next;
+            }
+          )
+        }
       >
         Semua
       </Button>
@@ -41,9 +64,13 @@ export default function Categories({ categories }: CategoriesProps) {
           key={category.uid}
           className={cn(
             `rounded-full bg-blue-500 hover:bg-blue-500/80 capitalize`,
-            selectedCategories.includes(category.name) && "bg-blue-500/60"
+            selectedCategories.includes(category.name.toLowerCase()) &&
+              "bg-blue-500/60"
           )}
           onClick={() => toggleCategory(category.name)}
+          aria-pressed={selectedCategories.includes(
+            category.name.toLowerCase()
+          )}
         >
           {category.name}
         </Button>

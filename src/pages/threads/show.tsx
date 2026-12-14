@@ -49,9 +49,12 @@ export default function ThreadShow() {
 
   if (pending) {
     return (
-      <div className="flex flex-row items-center justify-center gap-3 h-96">
-        <h2>Memuat diskusi...</h2>
-        <Loader2Icon className="w-6 h-6 animate-spin" />
+      <div
+        role="status"
+        className="flex flex-row items-center justify-center gap-3 h-96"
+      >
+        <p>Memuat diskusi...</p>
+        <Loader2Icon className="w-6 h-6 animate-spin" aria-hidden="true" />
       </div>
     );
   }
@@ -59,9 +62,9 @@ export default function ThreadShow() {
   if (isError || !thread) {
     return (
       <div className="flex flex-col items-center justify-center h-[calc(100vh-50px)] gap-4">
-        <h2 className="text-xl font-semibold text-red-500">
+        <h1 className="text-xl font-semibold text-red-500">
           Thread Tidak Ditemukan
-        </h2>
+        </h1>
         <p>Thread ID tidak valid atau telah dihapus.</p>
         <Button onClick={() => navigate("/")} className="mt-4">
           Kembali ke Beranda
@@ -182,7 +185,7 @@ const ThreadContent = ({ thread }: { thread: Thread }) => (
         <p className="text-xs">{formatTimeAgo(thread.createdAt)}</p>
       </div>
     </div>
-    <h2 className="text-3xl font-semibold capitalize">{thread.title}</h2>
+    <h1 className="text-3xl font-semibold capitalize">{thread.title}</h1>
     <p>{thread.body}</p>
     <Badge className="bg-blue-500 hover:bg-blue-500">
       {thread.category.name}

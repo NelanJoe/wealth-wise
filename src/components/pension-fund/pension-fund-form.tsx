@@ -47,8 +47,8 @@ export default function PensionFundForm() {
   }) => {
     const MELValue = Number(monthlyExpensesLater.replace(/[^0-9]/g, ""));
     const tValue = Number(yearsLater.replace(/[^0-9]/g, ""));
-    const iValue = parseFloat(inflation) / 100;
-    const rValue = parseFloat(annualReturn) / 100;
+    const iValue = Number(inflation.replace(",", ".")) / 100;
+    const rValue = Number(annualReturn.replace(",", ".")) / 100;
 
     // 1. Future value dari pengeluaran bulanan (M)
     const MValue = MELValue * Math.pow(1 + iValue, tValue);

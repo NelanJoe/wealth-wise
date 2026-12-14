@@ -47,7 +47,7 @@ export default function InvesmentForm() {
     // Ambil dan konversi nilai input
     const PValue = Number(currentlyAmount.replace(/\D/g, ""));
     const PMTValue = Number(monthlySaving.replace(/\D/g, ""));
-    const annualRate = parseFloat(annualReturn) / 100; // cth: 2 / 100 = 0.02
+    const annualRate = Number(annualReturn.replace(",", ".")) / 100;
     const periods = Number(years.replace(/\D/g, "")) * 12; // ubah tahun ke bulan
     const monthlyRate = annualRate / 12;
 
@@ -56,9 +56,11 @@ export default function InvesmentForm() {
 
     // Rumus anuitas jatuh tempo: FV = PMT * ((1 + r)^n - 1) / r * (1 + r)
     const FV_anuitas =
-      PMTValue *
-      ((Math.pow(1 + monthlyRate, periods) - 1) / monthlyRate) *
-      (1 + monthlyRate);
+      monthlyRate === 0
+        ? PMTValue * periods
+        : PMTValue *
+          ((Math.pow(1 + monthlyRate, periods) - 1) / monthlyRate) *
+          (1 + monthlyRate);
 
     const futureValue = FV_awal + FV_anuitas;
 
@@ -96,8 +98,8 @@ export default function InvesmentForm() {
           <div>
             <CardTitle>Investasi</CardTitle>
             <CardDescription>
-              Hitung Aset Masa Depan Anda dengan Nilai Investasi yang Anda Telah
-              Terapkan
+              Perkirakan nilai investasi berdasarkan modal awal, tabungan
+              bulanan, dan estimasi imbal hasil.
             </CardDescription>
           </div>
           <InvestmentInformation />

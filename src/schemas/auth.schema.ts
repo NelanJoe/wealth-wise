@@ -8,13 +8,15 @@ export const loginSchema = z.object({
     .toLowerCase(),
   password: z
     .string()
-    .min(6, { message: "Password minimal 6 karakter" })
-    .max(20, { message: "Password maksimal 20 karakter" }),
+    .min(6, { message: "Kata sandi minimal 6 karakter." })
+    .max(20, { message: "Kata sandi maksimal 20 karakter." }),
 });
 
 export const registerSchema = z
   .object({
-    username: z.string().min(3, { message: "Name minimal 3 karakter" }),
+    username: z
+      .string()
+      .min(3, { message: "Nama pengguna minimal 3 karakter." }),
     email: z
       .string()
       .email({ message: "Format email tidak valid" })
@@ -22,12 +24,12 @@ export const registerSchema = z
       .toLowerCase(),
     password: z
       .string()
-      .min(6, { message: "Password minimal 6 karakter" })
-      .max(20, { message: "Password maksimal 20 karakter" }),
+      .min(6, { message: "Kata sandi minimal 6 karakter." })
+      .max(20, { message: "Kata sandi maksimal 20 karakter." }),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "Password tidak sama dengan ConfirmPassword",
+    message: "Kata sandi dan konfirmasinya tidak sama.",
     path: ["confirmPassword"],
   });
 

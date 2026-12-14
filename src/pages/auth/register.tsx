@@ -17,23 +17,19 @@ export default function RegisterPage() {
       <MetaHead title="Daftar" />
       <div className="mb-4">
         <Button
-          asChild
+          type="button"
           variant="outline"
-          className="cursor-pointer"
           onClick={() => navigate("/")}
         >
-          <div className="flex items-center gap-3">
-            <ArrowLeftIcon className="w-4 h-4" />
-            <span>Kembali</span>
-          </div>
+          <ArrowLeftIcon className="w-4 h-4" aria-hidden="true" />
+          <span>Kembali</span>
         </Button>
       </div>
       <div className="space-y-4">
         <div className="mb-6 space-y-2">
-          <h2 className="text-2xl font-semibold">Pendaftaran Akun.</h2>
+          <h1 className="text-2xl font-semibold">Buat akun baru.</h1>
           <p className="text-sm prose">
-            Selamat datang kembali! Pilih salah satu metode untuk mendaftarkan
-            akun anda:
+            Selamat datang! Pilih salah satu metode untuk membuat akun:
           </p>
         </div>
         <div className="flex flex-col">
@@ -48,7 +44,7 @@ export default function RegisterPage() {
               <div className="flex flex-row items-center justify-center gap-1">
                 <img
                   src="/assets/google.svg"
-                  alt="google-icon"
+                  alt=""
                   className="w-8 h-8"
                 />
                 <span>Google</span>
@@ -58,7 +54,7 @@ export default function RegisterPage() {
         </div>
         <div className="flex flex-row items-center space-x-3">
           <div className="border-b border-gray-200 grow"></div>
-          <h3 className="font-sm">Or</h3>
+          <span className="text-sm text-muted-foreground">Atau</span>
           <div className="border-b border-gray-200 grow"></div>
         </div>
         <div>

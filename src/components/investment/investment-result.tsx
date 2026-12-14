@@ -20,8 +20,8 @@ export default function InvestmentResult({
       className="border p-3 rounded-xl w-[75%] md:w-[70%] text-sm"
     >
       <p>
-        Perkiraan jumlah investasi Anda pada setelah{" "}
-        <span className="text-primary">{years || 0} tahun</span> lagi sebesar{" "}
+        Dalam <span className="text-primary">{years || 0} tahun</span>,
+        perkiraan nilai investasi Anda menjadi{" "}
         <span className="underline text-primary underline-offset-8 decoration-primary">
           {formatCurrency(value)}
         </span>

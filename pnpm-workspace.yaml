@@ -3,6 +3,8 @@ allowBuilds:
   '@swc/core': true
   protobufjs: true
   sharp: true
+minimumReleaseAgeExclude:
+  - '@hookform/resolvers@7.0.16'
 overrides:
   css-what: ^8.1.0
   minimatch@>=7.0.0: ^11.0.8

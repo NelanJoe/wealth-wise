@@ -15,14 +15,17 @@ export const useSharedThreadsCategories = () => {
       },
     ],
     combine: (results) => {
-      const [{ data: threads }, { data: categories }] = results;
+      const [threadsResult, categoriesResult] = results;
 
       return {
-        threads,
-        categories,
-        pending: results.some((result) => result.isPending),
-        isError: results.some((result) => result.isError),
-        error: results.some((result) => result.error?.message),
+        threads: threadsResult.data,
+        categories: categoriesResult.data,
+        threadsPending: threadsResult.isPending,
+        categoriesPending: categoriesResult.isPending,
+        threadsError: threadsResult.isError,
+        categoriesError: categoriesResult.isError,
+        refetchThreads: threadsResult.refetch,
+        refetchCategories: categoriesResult.refetch,
       };
     },
   });
