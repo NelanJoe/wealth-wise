@@ -44,10 +44,12 @@ export const saveEmergencyFund = async ({
     });
   } catch (error) {
     if (error instanceof FirebaseError) {
-      throw new Error(error.message);
+      throw new Error(error.message, { cause: error });
     }
 
-    throw new Error("An error occurred while saving emergency fund.");
+    throw new Error("An error occurred while saving emergency fund.", {
+      cause: error,
+    });
   }
 };
 
@@ -75,10 +77,12 @@ export const getEmergencyFund = async () => {
     return sortedEmergencyFund;
   } catch (error) {
     if (error instanceof Error) {
-      throw new Error(error.message);
+      throw new Error(error.message, { cause: error });
     }
 
-    throw new Error(`An error occurred while fetching emergency fund.`);
+    throw new Error("An error occurred while fetching emergency fund.", {
+      cause: error,
+    });
   }
 };
 
@@ -90,11 +94,12 @@ export const deleteEmergencyFund = async (emergencyFundId: string) => {
     await deleteDoc(emergencyFundRef);
   } catch (error) {
     if (error instanceof Error) {
-      throw new Error(error.message);
+      throw new Error(error.message, { cause: error });
     }
 
     throw new Error(
-      `An error occurred while deleting emergency fund with id ${emergencyFundId}`
+      `An error occurred while deleting emergency fund with id ${emergencyFundId}`,
+      { cause: error }
     );
   }
 };

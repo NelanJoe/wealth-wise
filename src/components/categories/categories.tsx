@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Button } from "../ui/button";
 import type { Category } from "@/schemas/category.schema";
@@ -10,13 +9,9 @@ type CategoriesProps = {
 
 export default function Categories({ categories }: CategoriesProps) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
-
-  // Sync selectedCategories with URL search params
-  useEffect(() => {
-    const categoryParam = searchParams.get("categories") ?? "";
-    setSelectedCategories(categoryParam.split(",").filter(Boolean));
-  }, [searchParams]);
+  const selectedCategories = (searchParams.get("categories") ?? "")
+    .split(",")
+    .filter(Boolean);
 
   const toggleCategory = (categoryName: string) => {
     const updatedCategories = selectedCategories.includes(categoryName)

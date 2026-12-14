@@ -1,9 +1,9 @@
-import { Cookies as ReactCookie } from "react-cookie";
+import Cookies from "universal-cookie";
 import { addDays } from "date-fns";
 
 const COOKIE_NAME = import.meta.env.ACCESS_TOKEN_NAME || "access-token-name";
 
-const accessTokenCookie = new ReactCookie(null, {
+const accessTokenCookie = new Cookies(null, {
   path: "/",
   sameSite: "none",
   secure: true,

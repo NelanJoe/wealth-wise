@@ -46,10 +46,12 @@ export const savePensionFund = async ({
     });
   } catch (error) {
     if (error instanceof FirebaseError) {
-      throw new Error(error.message);
+      throw new Error(error.message, { cause: error });
     }
 
-    throw new Error("An error occurred while saving pension fund.");
+    throw new Error("An error occurred while saving pension fund.", {
+      cause: error,
+    });
   }
 };
 
@@ -77,10 +79,12 @@ export const getPensionFund = async () => {
     return pensionFundSorted;
   } catch (error) {
     if (error instanceof FirebaseError) {
-      throw new Error(error.message);
+      throw new Error(error.message, { cause: error });
     }
 
-    throw new Error("An error occurred while fetching pension fund.");
+    throw new Error("An error occurred while fetching pension fund.", {
+      cause: error,
+    });
   }
 };
 
@@ -92,11 +96,12 @@ export const deletePensionFund = async (pensionFundId: string) => {
     await deleteDoc(pensionFundRef);
   } catch (error) {
     if (error instanceof FirebaseError) {
-      throw new Error(error.message);
+      throw new Error(error.message, { cause: error });
     }
 
     throw new Error(
-      `An error occurred while deleting pension fund with id ${pensionFundId}`
+      `An error occurred while deleting pension fund with id ${pensionFundId}`,
+      { cause: error }
     );
   }
 };

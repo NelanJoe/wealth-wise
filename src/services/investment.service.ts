@@ -45,10 +45,12 @@ export const saveInvestment = async ({
     });
   } catch (error) {
     if (error instanceof FirebaseError) {
-      throw new Error(error.message);
+      throw new Error(error.message, { cause: error });
     }
 
-    throw new Error("An error occurred while saving investment.");
+    throw new Error("An error occurred while saving investment.", {
+      cause: error,
+    });
   }
 };
 
@@ -76,10 +78,12 @@ export const getInvestments = async () => {
     return investmentsSorted;
   } catch (error) {
     if (error instanceof FirebaseError) {
-      throw new Error(error.message);
+      throw new Error(error.message, { cause: error });
     }
 
-    throw new Error("An error occurred while fetching investments.");
+    throw new Error("An error occurred while fetching investments.", {
+      cause: error,
+    });
   }
 };
 
@@ -91,11 +95,12 @@ export const deleteInvestment = async (investmentId: string) => {
     await deleteDoc(investmentRef);
   } catch (error) {
     if (error instanceof FirebaseError) {
-      throw new Error(error.message);
+      throw new Error(error.message, { cause: error });
     }
 
     throw new Error(
-      `An error occurred while deleting investment with id ${investmentId}`
+      `An error occurred while deleting investment with id ${investmentId}`,
+      { cause: error }
     );
   }
 };

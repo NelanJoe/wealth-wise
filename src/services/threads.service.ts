@@ -34,10 +34,12 @@ export const getThreads = async () => {
     return threads;
   } catch (error) {
     if (error instanceof FirebaseError) {
-      throw new Error(error.message);
+      throw new Error(error.message, { cause: error });
     }
 
-    throw new Error("An error occurred while fetching threads.");
+    throw new Error("An error occurred while fetching threads.", {
+      cause: error,
+    });
   }
 };
 
@@ -53,10 +55,12 @@ export const getThread = async (threadId: string) => {
     return thread;
   } catch (error) {
     if (error instanceof FirebaseError) {
-      throw new Error(error.message);
+      throw new Error(error.message, { cause: error });
     }
 
-    throw new Error("An error occurred while fetching thread.");
+    throw new Error("An error occurred while fetching thread.", {
+      cause: error,
+    });
   }
 };
 
@@ -85,10 +89,12 @@ export const createThread = async ({
     });
   } catch (error) {
     if (error instanceof FirebaseError) {
-      throw new Error(error.message);
+      throw new Error(error.message, { cause: error });
     }
 
-    throw new Error("An error occurred while creating a thread.");
+    throw new Error("An error occurred while creating a thread.", {
+      cause: error,
+    });
   }
 };
 
@@ -100,9 +106,11 @@ export const deleteThread = async (threadId: string) => {
     await deleteDoc(threadRef);
   } catch (error) {
     if (error instanceof FirebaseError) {
-      throw new Error(error.message);
+      throw new Error(error.message, { cause: error });
     }
 
-    throw new Error("An error occurred while deleteing a thread");
+    throw new Error("An error occurred while deleteing a thread", {
+      cause: error,
+    });
   }
 };

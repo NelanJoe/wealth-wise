@@ -14,14 +14,10 @@ export const investmentSchema = z.object({
 
 export const emergencyFundSchema = z.object({
   status: z.enum(["lajang", "menikah"], {
-    errorMap: () => ({
-      message: "Pilih salah satu antara Lajang atau Menikah",
-    }),
+    error: "Pilih salah satu antara Lajang atau Menikah",
   }),
   dependents: z.enum(["ya", "tidak"], {
-    errorMap: () => ({
-      message: "Pilih antara Ada tanggungan atau Tidak ada tanggungan",
-    }),
+    error: "Pilih antara Ada tanggungan atau Tidak ada tanggungan",
   }),
   monthlyExpenses: z
     .string()

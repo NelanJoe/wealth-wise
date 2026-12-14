@@ -30,10 +30,12 @@ export const getComments = async (threadId: string) => {
     return threadComments;
   } catch (error) {
     if (error instanceof FirebaseError) {
-      throw new Error(error.message);
+      throw new Error(error.message, { cause: error });
     }
 
-    throw new Error("An error occurred while fetching comments.");
+    throw new Error("An error occurred while fetching comments.", {
+      cause: error,
+    });
   }
 };
 
@@ -62,9 +64,11 @@ export const createComment = async ({
     });
   } catch (error) {
     if (error instanceof FirebaseError) {
-      throw new Error(error.message);
+      throw new Error(error.message, { cause: error });
     }
 
-    throw new Error("An error occurred while creating a comment.");
+    throw new Error("An error occurred while creating a comment.", {
+      cause: error,
+    });
   }
 };

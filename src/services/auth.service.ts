@@ -73,10 +73,12 @@ export const createUserFromAuth = async ({
       });
     } catch (error) {
       if (error instanceof Error) {
-        throw new Error(error.message);
+        throw new Error(error.message, { cause: error });
       }
 
-      throw new Error("An error occurred while creating user.");
+      throw new Error("An error occurred while creating user.", {
+        cause: error,
+      });
     }
   }
 };
@@ -95,7 +97,10 @@ export const login = async ({ email, password }: Login) => {
     return user as UserFirebaseType;
   } catch (error) {
     if (error instanceof FirebaseError) {
-      throw new Error(customAuthErrorMessages[error.code] || error.message);
+      throw new Error(
+        customAuthErrorMessages[error.code] || error.message,
+        { cause: error }
+      );
     }
 
     throw error;
@@ -136,7 +141,7 @@ export const register = async ({
     if (error instanceof FirebaseError) {
       const customErrorMessage =
         customAuthErrorMessages[error.code] || error.message;
-      throw new Error(customErrorMessage);
+      throw new Error(customErrorMessage, { cause: error });
     }
 
     throw error;
@@ -167,7 +172,8 @@ export const loginWithGoogle = async () => {
       };
 
       throw new Error(
-        errorMessages[error.code] || "Gagal login dengan Google."
+        errorMessages[error.code] || "Gagal login dengan Google.",
+        { cause: error }
       );
     }
 
@@ -211,10 +217,12 @@ export const updateProfileUser = async ({ userName }: { userName: string }) => {
     }
   } catch (error) {
     if (error instanceof FirebaseError) {
-      throw new Error(error.message);
+      throw new Error(error.message, { cause: error });
     }
 
-    throw new Error("An error occurred while updating user.");
+    throw new Error("An error occurred while updating user.", {
+      cause: error,
+    });
   }
 };
 
@@ -224,9 +232,11 @@ export const logout = async () => {
     await acessToken.remove();
   } catch (error) {
     if (error instanceof FirebaseError) {
-      throw new Error(error.message);
+      throw new Error(error.message, { cause: error });
     }
 
-    throw new Error("An error occurred while logging out.");
+    throw new Error("An error occurred while logging out.", {
+      cause: error,
+    });
   }
 };
