@@ -76,4 +76,21 @@ export default defineConfig({
   server: {
     port: 3000,
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        strictExecutionOrder: true,
+        codeSplitting: {
+          minSize: 20 * 1024,
+          groups: [
+            {
+              name: "vendor",
+              test: /node_modules/,
+              maxSize: 400 * 1024,
+            },
+          ],
+        },
+      },
+    },
+  },
 });

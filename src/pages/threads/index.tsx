@@ -11,7 +11,7 @@ import { Categories, CategorySkeleton } from "@/components/categories";
 import MetaHead from "@/components/common/meta-head";
 
 export default function Threads() {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
 
   const {
     threads,
