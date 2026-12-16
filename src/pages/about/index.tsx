@@ -63,10 +63,12 @@ function DeveloperSection() {
       </h2>
       <div className="flex flex-row gap-3">
         <img
-          src="https://avatars.githubusercontent.com/u/49295389?v=4"
+          src="https://avatars.githubusercontent.com/u/49295389?v=4&s=320"
           alt="Foto profil Nelan"
           loading="lazy"
           decoding="async"
+          width={320}
+          height={320}
           className="w-36 h-36 rounded-xl object-cover md:w-40 md:h-40"
         />
         <div className="space-y-3">
@@ -87,6 +89,8 @@ function DeveloperSection() {
                 alt=""
                 loading="lazy"
                 decoding="async"
+                width={24}
+                height={24}
                 className="w-6 h-6"
               />
             </a>
@@ -102,6 +106,8 @@ function DeveloperSection() {
                 alt=""
                 loading="lazy"
                 decoding="async"
+                width={24}
+                height={24}
                 className="w-6 h-6"
               />
             </a>
@@ -117,6 +123,8 @@ function DeveloperSection() {
                 alt=""
                 loading="lazy"
                 decoding="async"
+                width={24}
+                height={24}
                 className="w-6 h-6"
               />
             </a>

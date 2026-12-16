@@ -3,6 +3,7 @@ export * from "./auth";
 export * from "./shared";
 export * from "./thread";
 export * from "./comment";
+export * from "./article";
 export * from "./category";
 export * from "./investment";
 export * from "./emergency-fund";

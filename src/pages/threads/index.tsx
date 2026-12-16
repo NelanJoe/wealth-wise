@@ -93,6 +93,9 @@ export default function Threads() {
               src="/assets/discussion.svg"
               alt=""
               loading="lazy"
+              decoding="async"
+              width={500}
+              height={500}
               className="object-cover w-40 md:w-95"
             />
           </motion.div>

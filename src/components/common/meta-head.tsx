@@ -10,7 +10,7 @@ export default function MetaHead({ title }: { title: string }) {
       <meta property="og:description" content={description} />
       <meta
         property="og:image"
-        content="https://wealth-wise-eight.vercel.app/assets/logo.png"
+        content="https://wealth-wise-eight.vercel.app/assets/logo.webp"
       />
       <meta property="og:image:alt" content="logo wealth wise" />
     </>

@@ -44,6 +44,9 @@ export default function CalculatorPage() {
               src="/assets/calculator-page.svg"
               alt=""
               loading="lazy"
+              decoding="async"
+              width={500}
+              height={500}
               className="object-cover w-[170px] md:w-[380px]"
             />
           </motion.div>

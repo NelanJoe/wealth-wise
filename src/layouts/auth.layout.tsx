@@ -14,9 +14,11 @@ export default function AuthLayout() {
         <div className="flex flex-col gap-6 shadow-lg shadow-gray-200 rounded-xl md:flex-row md:p-8 md:gap-4 md:w-[900px] md:h-fit border">
           <div className="md:w-1/2">
             <img
-              src="/assets/pattern.jpg"
+              src="/assets/pattern.webp"
               alt=""
               className="object-cover h-[60px] w-full rounded-t-lg md:h-full md:rounded-xl"
+              width={1200}
+              height={1200}
               loading="lazy"
               decoding="async"
             />

@@ -1,3 +1,5 @@
+import type { ArticleCategory } from "@/schemas/article.schema";
+
 export const FAQS: { question: string; answer: string }[] = [
   {
     question: "Apakah Wealth Wise Gratis?",
@@ -22,7 +24,7 @@ export const FAQS: { question: string; answer: string }[] = [
   },
 ];
 
-export const articles: {
+const allArticles: {
   id: number;
   title: string;
   category: string;
@@ -182,3 +184,19 @@ export const articles: {
     link: "https://pina.id/artikel/detail/dear-parents-ini-tip-mengenalkan-investasi-pada-anak",
   },
 ];
+
+const fallbackArticleCategories: Partial<Record<number, ArticleCategory>> = {
+  4: "investasi",
+  5: "investasi",
+  10: "dana-pensiun",
+  11: "dana-darurat",
+  12: "dana-pensiun",
+  15: "investasi",
+  22: "investasi",
+  23: "investasi",
+};
+
+export const articles = allArticles.flatMap((article) => {
+  const category = fallbackArticleCategories[article.id];
+  return category ? [{ ...article, category }] : [];
+});

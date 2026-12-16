@@ -49,6 +49,9 @@ export default function Home() {
                 alt=""
                 className="object-cover h-fit"
                 loading="lazy"
+                decoding="async"
+                width={500}
+                height={500}
               />
             </motion.div>
             <div className="self-center space-y-3 md:w-1/2">

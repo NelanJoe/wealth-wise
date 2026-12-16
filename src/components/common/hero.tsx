@@ -52,6 +52,9 @@ export default function Hero() {
           src="assets/banknote.svg"
           alt=""
           loading="lazy"
+          decoding="async"
+          width={500}
+          height={500}
           className="object-cover w-full md:w-[480px] h-fit"
         />
       </motion.div>

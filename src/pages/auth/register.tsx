@@ -46,6 +46,9 @@ export default function RegisterPage() {
                   src="/assets/google.svg"
                   alt=""
                   className="w-8 h-8"
+                  width={150}
+                  height={150}
+                  decoding="async"
                 />
                 <span>Google</span>
               </div>

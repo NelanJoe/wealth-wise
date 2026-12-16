@@ -2,14 +2,46 @@ import path from "path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
+import type { Plugin } from "vite";
 
 import tailwindcss from "@tailwindcss/vite";
+import { getLatestArticles } from "./src/services/articles-feed.service.ts";
+
+const localArticlesApi: Plugin = {
+  name: "local-articles-api",
+  configureServer(server) {
+    server.middlewares.use("/api/articles", async (request, response, next) => {
+      if (request.method !== "GET") {
+        next();
+        return;
+      }
+
+      try {
+        const articles = await getLatestArticles();
+        response.setHeader(
+          "Cache-Control",
+          "public, s-maxage=900, stale-while-revalidate=3600"
+        );
+        response.setHeader("Content-Type", "application/json");
+        response.end(JSON.stringify(articles));
+      } catch (error) {
+        console.error("Failed to fetch article feeds:", error);
+        response.statusCode = 502;
+        response.setHeader("Content-Type", "application/json");
+        response.end(
+          JSON.stringify({ message: "Artikel terbaru sedang tidak tersedia." })
+        );
+      }
+    });
+  },
+};
 
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    localArticlesApi,
     ViteImageOptimizer({
       test: /\.(jpe?g|png|gif|tiff|webp|svg|avif)$/i,
       exclude: undefined,
@@ -39,15 +71,17 @@ export default defineConfig({
       },
       png: {
         // https://sharp.pixelplumbing.com/api-output#png
-        quality: 100,
+        quality: 82,
+        compressionLevel: 9,
+        palette: true,
       },
       jpeg: {
         // https://sharp.pixelplumbing.com/api-output#jpeg
-        quality: 100,
+        quality: 82,
       },
       jpg: {
         // https://sharp.pixelplumbing.com/api-output#jpeg
-        quality: 100,
+        quality: 82,
       },
       tiff: {
         // https://sharp.pixelplumbing.com/api-output#tiff
@@ -58,11 +92,13 @@ export default defineConfig({
       gif: {},
       webp: {
         // https://sharp.pixelplumbing.com/api-output#webp
-        lossless: true,
+        quality: 82,
+        lossless: false,
       },
       avif: {
         // https://sharp.pixelplumbing.com/api-output#avif
-        lossless: true,
+        quality: 82,
+        lossless: false,
       },
       cache: false,
       cacheLocation: undefined,

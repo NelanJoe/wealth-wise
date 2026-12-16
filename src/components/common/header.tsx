@@ -30,10 +30,13 @@ export default function Header() {
       <nav className="flex flex-row items-center justify-between h-20 max-w-5xl px-4 mx-auto">
         <Link to="/">
           <img
-            src="/assets/logo.png"
+            src="/assets/logo.webp"
             alt="Wealth Wise"
             className="object-cover w-32"
-            loading="lazy"
+            width={592}
+            height={224}
+            fetchPriority="high"
+            decoding="async"
           />
         </Link>
         {isDesktop && <DesktopView />}
