@@ -1,7 +1,7 @@
 import {
   ARTICLE_CATEGORIES,
   type ArticleCategory,
-} from "../schemas/article.schema.js";
+} from "../schemas/article.schema.ts";
 
 export type FeedArticle = {
   id: string;
