@@ -1,34 +1,35 @@
+import type { IncomingMessage, ServerResponse } from "node:http";
+
 import { getLatestArticles } from "../src/services/articles-feed.service.ts";
 
-export const config = {
-  runtime: "edge",
-};
+export default async function handler(
+  request: IncomingMessage,
+  response: ServerResponse
+) {
+  response.setHeader("Content-Type", "application/json");
 
-export default async function handler(request: Request) {
   if (request.method !== "GET") {
-    return Response.json(
-      { message: "Metode request tidak didukung." },
-      { status: 405, headers: { Allow: "GET" } }
-    );
+    response.statusCode = 405;
+    response.setHeader("Allow", "GET");
+    response.end(JSON.stringify({ message: "Metode request tidak didukung." }));
+    return;
   }
 
   try {
     const articles = await getLatestArticles();
 
-    return Response.json(articles, {
-      headers: {
-        "Cache-Control": "public, s-maxage=900, stale-while-revalidate=3600",
-      },
-    });
+    response.setHeader(
+      "Cache-Control",
+      "public, s-maxage=900, stale-while-revalidate=3600"
+    );
+    response.end(JSON.stringify(articles));
   } catch (error) {
     console.error("Failed to fetch article feeds:", error);
 
-    return Response.json(
-      { message: "Artikel terbaru sedang tidak tersedia." },
-      {
-        status: 502,
-        headers: { "Cache-Control": "no-store" },
-      }
+    response.statusCode = 502;
+    response.setHeader("Cache-Control", "no-store");
+    response.end(
+      JSON.stringify({ message: "Artikel terbaru sedang tidak tersedia." })
     );
   }
 }
