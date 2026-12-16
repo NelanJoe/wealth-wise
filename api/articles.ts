@@ -1,4 +1,4 @@
-import { getLatestArticles } from "../src/services/articles-feed.service.ts";
+import { getLatestArticles } from "../src/services/articles-feed.service";
 
 export const config = {
   runtime: "edge",

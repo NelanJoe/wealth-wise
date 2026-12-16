@@ -1,7 +1,7 @@
 import {
   ARTICLE_CATEGORIES,
   type ArticleCategory,
-} from "../schemas/article.schema.ts";
+} from "../schemas/article.schema.js";
 
 export type FeedArticle = {
   id: string;
@@ -133,19 +133,26 @@ const parseFeed = (xml: string): FeedArticle[] => {
 export const getLatestArticles = async (): Promise<FeedArticle[]> => {
   const results = await Promise.allSettled(
     feeds.map(async (feedUrl) => {
-      const response = await fetch(feedUrl, {
-        headers: {
-          Accept: "application/rss+xml, application/xml, text/xml",
-          "User-Agent": "Mozilla/5.0 (compatible; WealthWise/1.0)",
-        },
-        signal: AbortSignal.timeout(8000),
-      });
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 8000);
 
-      if (!response.ok) {
-        throw new Error(`RSS feed returned HTTP ${response.status}`);
+      try {
+        const response = await fetch(feedUrl, {
+          headers: {
+            Accept: "application/rss+xml, application/xml, text/xml",
+            "User-Agent": "Mozilla/5.0 (compatible; WealthWise/1.0)",
+          },
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error(`RSS feed returned HTTP ${response.status}`);
+        }
+
+        return parseFeed(await response.text());
+      } finally {
+        clearTimeout(timeout);
       }
-
-      return parseFeed(await response.text());
     })
   );
 
@@ -161,9 +168,10 @@ export const getLatestArticles = async (): Promise<FeedArticle[]> => {
       )
       .map((result) => result.reason);
 
-    throw new Error("Unable to load articles from the RSS feeds.", {
-      cause: failures,
-    });
+    throw Object.assign(
+      new Error("Unable to load articles from the RSS feeds."),
+      { cause: failures }
+    );
   }
 
   const uniqueArticles = [
